@@ -72,27 +72,35 @@ public class EspnScraper : IEspnScraper
     {
         player = default!;
 
-        if (string.IsNullOrEmpty(entry.FullName))
+        try
         {
-            _logger.Warning("Skipping entry {Id}: missing name", entry.Id);
+            if (string.IsNullOrEmpty(entry.FullName))
+            {
+                _logger.Warning("Skipping entry {Id}: missing name", entry.Id);
+                return false;
+            }
+
+            if (!TeamMap.TryGetValue(entry.ProTeamId, out var team))
+            {
+                _logger.Warning("Skipping {Name}: unknown proTeamId {TeamId}", entry.FullName, entry.ProTeamId);
+                return false;
+            }
+
+            player = new EspnPlayer
+            {
+                Name = entry.FullName,
+                Team = team,
+                Positions = DerivePositions(entry.DefaultPositionId, entry.EligibleSlots ?? []),
+                EspnId = entry.Id,
+                IsActive = entry.Active
+            };
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.Warning(ex, "Failed to parse ESPN player entry {Id}", entry.Id);
             return false;
         }
-
-        if (!TeamMap.TryGetValue(entry.ProTeamId, out var team))
-        {
-            _logger.Warning("Skipping {Name}: unknown proTeamId {TeamId}", entry.FullName, entry.ProTeamId);
-            return false;
-        }
-
-        player = new EspnPlayer
-        {
-            Name = entry.FullName,
-            Team = team,
-            Positions = DerivePositions(entry.DefaultPositionId, entry.EligibleSlots ?? []),
-            EspnId = entry.Id,
-            IsActive = entry.Active
-        };
-        return true;
     }
 
     private static List<string> DerivePositions(int defaultPositionId, List<int> eligibleSlots)
