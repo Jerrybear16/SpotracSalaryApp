@@ -12,7 +12,7 @@ public class SpotracScraperTests
 
     public SpotracScraperTests()
     {
-        var fixturePath = FindFixturePath("Data", "cap_total.html");
+        var fixturePath = FindFixturePath("tests", "MlbSalaryTrackerTests", "Fixtures", "cap_total.html");
         _fixtureHtml = File.ReadAllText(fixturePath);
         var logger = new LoggerConfiguration().CreateLogger();
         _scraper = new SpotracScraper(logger);
