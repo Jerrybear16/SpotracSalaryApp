@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+
+# Logs
+logs/
+
+# Output files
+output/
+
+# User-specific files
+*.user
+.vs/
+
+# IDE
+*.suo
+*.sln.docstates
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Rider
+.idea/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
