@@ -19,7 +19,12 @@
       "Bash(dotnet build MlbSalaryTracker.sln)",
       "Bash(dotnet test MlbSalaryTracker.sln)",
       "Bash(git add .gitignore CLAUDE.md MlbSalaryTracker.sln src/ tests/)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(dotnet test --no-restore)",
+      "Bash(git add src/MlbSalaryTracker/Services/SpotracScraper.cs tests/MlbSalaryTrackerTests/Integration/SpotracScraperTests.cs)",
+      "Bash(git add .claude/settings.local.json)",
+      "Bash(git add src/MlbSalaryTracker/Models/SpotracPlayer.cs src/MlbSalaryTracker/Services/ISpotracScraper.cs src/MlbSalaryTracker/Services/SpotracScraper.cs)",
+      "Bash(git add src/MlbSalaryTracker/Services/SpotracScraper.cs)"
     ]
   }
 }
