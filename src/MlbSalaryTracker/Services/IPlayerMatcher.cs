@@ -4,5 +4,5 @@ namespace MlbSalaryTracker.Services;
 
 public interface IPlayerMatcher
 {
-    List<Player> Match(List<Player> espnPlayers, List<Player> spotracPlayers);
+    List<PlayerRecord> Match(List<EspnPlayer> espnPlayers, List<SpotracPlayer> spotracPlayers);
 }
