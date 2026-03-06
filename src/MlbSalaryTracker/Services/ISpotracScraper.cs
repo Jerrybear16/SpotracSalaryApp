@@ -4,5 +4,6 @@ namespace MlbSalaryTracker.Services;
 
 public interface ISpotracScraper
 {
-    Task<List<Player>> ScrapePlayersAsync();
+    Task<List<SpotracPlayer>> ScrapePlayersAsync();
+    List<SpotracPlayer> ParseHtml(string html);
 }
