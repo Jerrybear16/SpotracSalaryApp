@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init)",
+      "Bash(dotnet new sln --name MlbSalaryTracker)",
+      "Bash(dotnet sln add src/MlbSalaryTracker/MlbSalaryTracker.csproj)",
+      "Bash(dotnet sln add tests/MlbSalaryTrackerTests/MlbSalaryTrackerTests.csproj)",
+      "Bash(dotnet add tests/MlbSalaryTrackerTests/MlbSalaryTrackerTests.csproj reference src/MlbSalaryTracker/MlbSalaryTracker.csproj)",
+      "Bash(dotnet add src/MlbSalaryTracker/MlbSalaryTracker.csproj package HtmlAgilityPack)",
+      "Bash(dotnet add src/MlbSalaryTracker/MlbSalaryTracker.csproj package CsvHelper)",
+      "Bash(dotnet add src/MlbSalaryTracker/MlbSalaryTracker.csproj package ClosedXML)",
+      "Bash(dotnet add src/MlbSalaryTracker/MlbSalaryTracker.csproj package Serilog)",
+      "Bash(dotnet add src/MlbSalaryTracker/MlbSalaryTracker.csproj package Serilog.Sinks.Console)",
+      "Bash(dotnet add src/MlbSalaryTracker/MlbSalaryTracker.csproj package Serilog.Sinks.File)",
+      "Bash(dotnet add src/MlbSalaryTracker/MlbSalaryTracker.csproj package Microsoft.Extensions.Configuration.Json)",
+      "Bash(dotnet add tests/MlbSalaryTrackerTests/MlbSalaryTrackerTests.csproj package FluentAssertions)",
+      "Bash(dotnet add tests/MlbSalaryTrackerTests/MlbSalaryTrackerTests.csproj package NSubstitute)",
+      "Bash(dotnet add src/MlbSalaryTracker/MlbSalaryTracker.csproj package Serilog.Settings.Configuration)",
+      "Bash(dotnet build MlbSalaryTracker.sln)",
+      "Bash(dotnet test MlbSalaryTracker.sln)",
+      "Bash(git add .gitignore CLAUDE.md MlbSalaryTracker.sln src/ tests/)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
