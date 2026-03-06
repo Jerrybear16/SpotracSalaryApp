@@ -28,7 +28,8 @@
       "Bash(git checkout -b ESPNScraper)",
       "Bash(python3 -c \":*)",
       "Bash(git add src/MlbSalaryTracker/Models/EspnPlayer.cs src/MlbSalaryTracker/Services/IEspnScraper.cs src/MlbSalaryTracker/Services/EspnScraper.cs tests/MlbSalaryTrackerTests/Integration/EspnScraperTests.cs)",
-      "Bash(git add .claude/settings.local.json tests/MlbSalaryTrackerTests/Fixtures/espn-players.json)"
+      "Bash(git add .claude/settings.local.json tests/MlbSalaryTrackerTests/Fixtures/espn-players.json)",
+      "Bash(git add src/MlbSalaryTracker/Services/EspnScraper.cs)"
     ]
   }
 }
