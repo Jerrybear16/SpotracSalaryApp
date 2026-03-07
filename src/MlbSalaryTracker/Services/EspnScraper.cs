@@ -8,6 +8,11 @@ namespace MlbSalaryTracker.Services;
 public class EspnScraper : IEspnScraper
 {
     private readonly ILogger _logger;
+    private readonly HttpClient _httpClient;
+    private readonly int _requestDelayMs;
+    private const int PageSize = 500;
+    private const string EspnApiUrl =
+        "https://lm-api-reads.fantasy.espn.com/apis/v3/games/flb/seasons/2026/players";
 
     private static readonly Dictionary<int, string> PositionMap = new()
     {
@@ -32,14 +37,40 @@ public class EspnScraper : IEspnScraper
         [25] = "SD", [26] = "SF", [27] = "COL", [28] = "MIA", [29] = "ARI", [30] = "TB"
     };
 
-    public EspnScraper(ILogger logger)
+    public EspnScraper(ILogger logger) : this(logger, new HttpClient(), 2000) { }
+
+    public EspnScraper(ILogger logger, HttpClient httpClient, int requestDelayMs)
     {
         _logger = logger;
+        _httpClient = httpClient;
+        _requestDelayMs = requestDelayMs;
     }
 
-    public Task<List<EspnPlayer>> ScrapePlayersAsync()
+    public async Task<List<EspnPlayer>> ScrapePlayersAsync()
     {
-        throw new NotImplementedException();
+        _logger.Information("Fetching ESPN fantasy player pool from {Url}", EspnApiUrl);
+        var allPlayers = new List<EspnPlayer>();
+        var offset = 0;
+
+        while (true)
+        {
+            _logger.Information("Fetching ESPN players page at offset {Offset}", offset);
+            await Task.Delay(_requestDelayMs);
+
+            var url = $"{EspnApiUrl}?scoringPeriodId=0&view=players_wl&offset={offset}&limit={PageSize}";
+            var json = await _httpClient.GetStringAsync(url);
+            var pagePlayers = ParseJson(json);
+
+            allPlayers.AddRange(pagePlayers);
+
+            if (!HasMorePages(pagePlayers.Count, PageSize))
+                break;
+
+            offset += PageSize;
+        }
+
+        _logger.Information("Total ESPN players fetched: {Count}", allPlayers.Count);
+        return allPlayers;
     }
 
     public List<EspnPlayer> ParseJson(string json)
