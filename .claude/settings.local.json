@@ -29,7 +29,11 @@
       "Bash(python3 -c \":*)",
       "Bash(git add src/MlbSalaryTracker/Models/EspnPlayer.cs src/MlbSalaryTracker/Services/IEspnScraper.cs src/MlbSalaryTracker/Services/EspnScraper.cs tests/MlbSalaryTrackerTests/Integration/EspnScraperTests.cs)",
       "Bash(git add .claude/settings.local.json tests/MlbSalaryTrackerTests/Fixtures/espn-players.json)",
-      "Bash(git add src/MlbSalaryTracker/Services/EspnScraper.cs)"
+      "Bash(git add src/MlbSalaryTracker/Services/EspnScraper.cs)",
+      "Bash(git -C \"C:\\\\projects\\\\SpotracSalaryApp\" add src/MlbSalaryTracker/Models/PlayerRecord.cs src/MlbSalaryTracker/Services/ICsvExporter.cs src/MlbSalaryTracker/Services/CsvExporter.cs tests/MlbSalaryTrackerTests/Unit/CsvExporterTests.cs)",
+      "Bash(git -C:*)",
+      "Bash(git -C \"C:\\\\projects\\\\SpotracSalaryApp\" status)",
+      "Bash(dotnet test)"
     ]
   }
 }
