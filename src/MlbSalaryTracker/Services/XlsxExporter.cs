@@ -13,9 +13,7 @@ public class XlsxExporter : IXlsxExporter
 
     public void Export(List<PlayerRecord> players, string outputPath)
     {
-        var directory = Path.GetDirectoryName(outputPath);
-        if (!string.IsNullOrEmpty(directory))
-            Directory.CreateDirectory(directory);
+        ExportHelper.EnsureDirectoryExists(outputPath);
 
         using var workbook = new XLWorkbook();
         var worksheet = workbook.Worksheets.Add("Players");
@@ -46,7 +44,7 @@ public class XlsxExporter : IXlsxExporter
 
             worksheet.Cell(xlRow, 1).Value = player.Name;
             worksheet.Cell(xlRow, 2).Value = player.Team;
-            worksheet.Cell(xlRow, 3).Value = string.Join("/", player.Positions);
+            worksheet.Cell(xlRow, 3).Value = ExportHelper.FormatPositions(player.Positions);
             worksheet.Cell(xlRow, 4).Value = player.Salary;
             worksheet.Cell(xlRow, 5).Value = player.ContractStatus ?? "";
             worksheet.Cell(xlRow, 6).Value = player.ContractYearsRemaining ?? 0;
