@@ -16,41 +16,30 @@ public class PlayerMatcher : IPlayerMatcher
 
     public List<PlayerRecord> Match(List<EspnPlayer> espnPlayers, List<SpotracPlayer> spotracPlayers)
     {
-        var results = new List<PlayerRecord>();
+        var spotracByName = spotracPlayers
+            .GroupBy(s => s.Name)
+            .ToDictionary(g => g.Key, g => g.ToList());
+
         var matched = 0;
         var unmatched = 0;
+        var results = new List<PlayerRecord>(espnPlayers.Count);
 
         foreach (var espn in espnPlayers)
         {
-            var spotracMatch = FindMatch(espn, spotracPlayers);
+            spotracByName.TryGetValue(espn.Name, out var candidates);
+            var spotracMatch = FindMatch(espn, candidates);
 
             if (spotracMatch != null)
             {
                 matched++;
                 var (salary, source) = DetermineSalary(spotracMatch);
-                results.Add(new PlayerRecord
-                {
-                    Name = espn.Name,
-                    Team = espn.Team,
-                    Positions = espn.Positions,
-                    Salary = salary,
-                    SalarySource = source,
-                    EspnId = espn.EspnId
-                });
+                results.Add(BuildRecord(espn, salary, source));
             }
             else
             {
                 unmatched++;
-                LogNearMisses(espn, spotracPlayers);
-                results.Add(new PlayerRecord
-                {
-                    Name = espn.Name,
-                    Team = espn.Team,
-                    Positions = espn.Positions,
-                    Salary = _leagueMinimumSalary,
-                    SalarySource = SalarySource.LeagueMinimum_NotFound,
-                    EspnId = espn.EspnId
-                });
+                LogMismatch(espn, candidates);
+                results.Add(BuildRecord(espn, _leagueMinimumSalary, SalarySource.LeagueMinimum_NotFound));
             }
         }
 
@@ -61,12 +50,27 @@ public class PlayerMatcher : IPlayerMatcher
         return results;
     }
 
-    private static SpotracPlayer? FindMatch(EspnPlayer espn, List<SpotracPlayer> spotracPlayers)
+    private static SpotracPlayer? FindMatch(EspnPlayer espn, List<SpotracPlayer>? candidates)
     {
-        return spotracPlayers.FirstOrDefault(s =>
-            s.Name == espn.Name &&
+        if (candidates == null)
+            return null;
+
+        return candidates.FirstOrDefault(s =>
             s.Team == espn.Team &&
             espn.Positions.Contains(s.Position));
+    }
+
+    private static PlayerRecord BuildRecord(EspnPlayer espn, int salary, SalarySource source)
+    {
+        return new PlayerRecord
+        {
+            Name = espn.Name,
+            Team = espn.Team,
+            Positions = espn.Positions,
+            Salary = salary,
+            SalarySource = source,
+            EspnId = espn.EspnId
+        };
     }
 
     private (int Salary, SalarySource Source) DetermineSalary(SpotracPlayer spotrac)
@@ -96,11 +100,9 @@ public class PlayerMatcher : IPlayerMatcher
         return SalarySource.LeagueMinimum_TeamControl;
     }
 
-    private void LogNearMisses(EspnPlayer espn, List<SpotracPlayer> spotracPlayers)
+    private void LogMismatch(EspnPlayer espn, List<SpotracPlayer>? candidates)
     {
-        var nameMatches = spotracPlayers.Where(s => s.Name == espn.Name).ToList();
-
-        if (nameMatches.Count == 0)
+        if (candidates == null || candidates.Count == 0)
         {
             _logger.Warning(
                 "No Spotrac match for {PlayerName} (Team: {Team}, Positions: {Positions})",
@@ -108,7 +110,7 @@ public class PlayerMatcher : IPlayerMatcher
             return;
         }
 
-        foreach (var near in nameMatches)
+        foreach (var near in candidates)
         {
             var mismatches = new List<string>();
 
