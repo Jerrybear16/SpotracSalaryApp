@@ -11,13 +11,21 @@ public class SpotracScraper : ISpotracScraper
     private readonly int _requestDelayMs;
     private const string SpotracUrl = "https://www.spotrac.com/mlb/rankings/player/_/year/2026/sort/cap_total";
 
-    public SpotracScraper(ILogger logger) : this(logger, new HttpClient(), 2000) { }
+    public SpotracScraper(ILogger logger) : this(logger, CreateDefaultHttpClient(), 2000) { }
 
     public SpotracScraper(ILogger logger, HttpClient httpClient, int requestDelayMs)
     {
         _logger = logger;
         _httpClient = httpClient;
         _requestDelayMs = requestDelayMs;
+    }
+
+    private static HttpClient CreateDefaultHttpClient()
+    {
+        var client = new HttpClient();
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("MlbSalaryTracker/1.0");
+        client.DefaultRequestHeaders.Accept.ParseAdd("text/html,application/json");
+        return client;
     }
 
     public async Task<List<SpotracPlayer>> ScrapePlayersAsync()

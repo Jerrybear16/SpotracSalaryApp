@@ -37,13 +37,21 @@ public class EspnScraper : IEspnScraper
         [25] = "SD", [26] = "SF", [27] = "COL", [28] = "MIA", [29] = "ARI", [30] = "TB"
     };
 
-    public EspnScraper(ILogger logger) : this(logger, new HttpClient(), 2000) { }
+    public EspnScraper(ILogger logger) : this(logger, CreateDefaultHttpClient(), 2000) { }
 
     public EspnScraper(ILogger logger, HttpClient httpClient, int requestDelayMs)
     {
         _logger = logger;
         _httpClient = httpClient;
         _requestDelayMs = requestDelayMs;
+    }
+
+    private static HttpClient CreateDefaultHttpClient()
+    {
+        var client = new HttpClient();
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("MlbSalaryTracker/1.0");
+        client.DefaultRequestHeaders.Accept.ParseAdd("text/html,application/json");
+        return client;
     }
 
     public async Task<List<EspnPlayer>> ScrapePlayersAsync()
