@@ -77,7 +77,7 @@ static (string Format, string Path) ParseCliArgs(string[] args, IConfiguration c
         }
     }
 
-    return (format, path);
+    return (format, PathResolver.ResolveFromSolutionRoot(path));
 }
 
 static void ExportResults(List<PlayerRecord> results, string format, string path)
