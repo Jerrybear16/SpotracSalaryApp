@@ -8,4 +8,7 @@ public record PlayerRecord
     public int Salary { get; init; }
     public SalarySource SalarySource { get; init; }
     public int EspnId { get; init; }
+    public string? ContractStatus { get; init; }
+    public int? ContractYearsRemaining { get; init; }
+    public long? ContractTotalValue { get; init; }
 }

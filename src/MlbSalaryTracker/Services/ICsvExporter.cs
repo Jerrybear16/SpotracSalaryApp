@@ -4,5 +4,5 @@ namespace MlbSalaryTracker.Services;
 
 public interface ICsvExporter
 {
-    void Export(List<Player> players, string outputPath);
+    void Export(List<PlayerRecord> players, string outputPath);
 }
