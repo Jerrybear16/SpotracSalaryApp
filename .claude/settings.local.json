@@ -33,7 +33,8 @@
       "Bash(git -C \"C:\\\\projects\\\\SpotracSalaryApp\" add src/MlbSalaryTracker/Models/PlayerRecord.cs src/MlbSalaryTracker/Services/ICsvExporter.cs src/MlbSalaryTracker/Services/CsvExporter.cs tests/MlbSalaryTrackerTests/Unit/CsvExporterTests.cs)",
       "Bash(git -C:*)",
       "Bash(git -C \"C:\\\\projects\\\\SpotracSalaryApp\" status)",
-      "Bash(dotnet test)"
+      "Bash(dotnet test)",
+      "Bash(xargs cat)"
     ]
   }
 }
